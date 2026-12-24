@@ -29,6 +29,8 @@ Example with a BiomedCLIP-style text encoder and one image::
 
 Mask IDs follow the JSON lesion order starting at 0. Background is the
 last ID, len(canvas.labels) - 1. No ground-truth class selection is used.
+For optional SAM refinement on the three binary rare-cancer datasets, see
+the example in sam_refinement.py.
 """
 
 from __future__ import annotations
