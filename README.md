@@ -1,7 +1,5 @@
 # CANVAS: Contrast against normality with visual affinity for zero-shot medical lesion segmentation
 
-Dong Un Kang, Heeseong Eum, Kyu Sung Choi, Se Young Chun
-
 This repository contains the [CANVAS implementation](canvas.py), [text prompts for 11 datasets](prompts/), and [optional SAM refinement](sam_refinement.py) for three rare-cancer datasets.
 
 ## Abstract
@@ -10,7 +8,13 @@ Subtle lesions can be difficult to distinguish from surrounding tissue using abs
 
 ## Usage
 
-Use Python 3.10+ and PyTorch. CANVAS operates on projected features from a frozen vision–language model. Bring your own encoder, tokenizer and dense feature extractor. We evaluated MaskCLIP, SCLIP, ClearCLIP and NACLIP with BiomedCLIP.
+The core module requires only PyTorch. To install the dependencies for both CANVAS and SAM, use Python 3.10–3.12 with Git installed and run the following from the repository root.
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+CANVAS operates on projected features from a frozen vision–language model. Bring your own encoder, tokenizer and dense feature extractor. We evaluated MaskCLIP, SCLIP, ClearCLIP and NACLIP with BiomedCLIP.
 
 ### CANVAS
 
@@ -39,11 +43,7 @@ Label IDs follow `canvas.labels` in JSON order, with background last. The Biomed
 
 ### Optional SAM refinement
 
-For STS, Adrenal-ACC and Wilms, install [Segment Anything](https://github.com/facebookresearch/segment-anything) and download the [SAM ViT-H checkpoint](https://dl.fbaipublicfiles.com/segment_anything/sam_vit_h_4b8939.pth).
-
-```bash
-python -m pip install numpy opencv-python torchvision git+https://github.com/facebookresearch/segment-anything.git
-```
+For STS, Adrenal-ACC and Wilms, download the [SAM ViT-H checkpoint](https://dl.fbaipublicfiles.com/segment_anything/sam_vit_h_4b8939.pth).
 
 ```python
 import numpy as np
